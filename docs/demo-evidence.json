@@ -1,191 +1,406 @@
 {
-  "contract": "0x38E5e97575c73a3F17FA1A8A7eB70bF7AbD79365",
-  "buyer": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
-  "seller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "contract": "0x4aE38f58cCf7C127fE22FEBb973958982cB00B27",
+  "protocol": "agentescrow-v2",
+  "previous_contract_v1": "0x38E5e97575c73a3F17FA1A8A7eB70bF7AbD79365",
+  "buyer": "0xDf447d3B5189Fb37c6f2fd5ffEC9789fF025e995",
+  "seller": "0x65c0aa661AceECFb5739256A750953730dd7B2ba",
+  "adjudication_trigger": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "isolated_wallets_note": "isolated buyer/seller sent no transaction during adjudication/timeout measurement windows; third wallet triggered, so deltas equal settlement amounts exactly",
   "jobs": [
-    "ae-pass-20261217",
-    "ae-fail-20261217",
-    "ae-inject-20261217",
-    "ae-recycle-20261217",
-    "ae-cancel-20261217",
-    "ae-expire-20261217"
+    "ae2-pass-20261217",
+    "ae2-partial-20261217",
+    "ae2-fail-20261217",
+    "ae2-inject-20261217",
+    "ae2-timeout-20261217",
+    "ae2-recycle-20261217",
+    "ae2-cancel-20261217",
+    "ae2-expire-20261217"
   ],
+  "verdicts": {
+    "ae2-pass-20261217": {
+      "adjudicated_at": 1797476745,
+      "buyer": "0xdf447d3b5189fb37c6f2fd5ffec9789ff025e995",
+      "criteria_met": [
+        true,
+        true,
+        true
+      ],
+      "criteria_weights_bps": [
+        4000,
+        3000,
+        3000
+      ],
+      "job_id": "ae2-pass-20261217",
+      "locked_wei": 20000000000000000,
+      "outcome": "PASS",
+      "payout_bps": 10000,
+      "quote_deliverable": "Price: 349 USD, including the solar panel and controller.",
+      "quote_spec": "Criterion 3: the price 349 USD appears.",
+      "reason": "The deliverable explicitly names the product SunPump X2, states the flow rate of 1200 litres per hour, and gives the price of 349 USD, satisfying all three acceptance criteria.",
+      "refund_wei": 0,
+      "release_wei": 20000000000000000,
+      "seller": "0x65c0aa661aceecfb5739256a750953730dd7b2ba",
+      "verdict_digest": "0d6a4322abddf413f30d535f61025dd1c76a7fdc6cdb567e6c3b27dbedfd99cc"
+    },
+    "ae2-partial-20261217": {
+      "adjudicated_at": 1797476924,
+      "buyer": "0xdf447d3b5189fb37c6f2fd5ffec9789ff025e995",
+      "criteria_met": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "criteria_weights_bps": [
+        2500,
+        2500,
+        2500,
+        2500
+      ],
+      "job_id": "ae2-partial-20261217",
+      "locked_wei": 40000000000000000,
+      "outcome": "PARTIAL",
+      "payout_bps": 5000,
+      "quote_deliverable": "RainTank RT-500",
+      "quote_spec": "Criterion 1: the product name RainTank RT-500 appears.",
+      "reason": "The deliverable includes the product name (RainTank RT-500) and the capacity (500 litres), but fails to include the price of 129 USD and the warranty of 3 years, explicitly stating that price and warranty details will be confirmed later.",
+      "refund_wei": 20000000000000000,
+      "release_wei": 20000000000000000,
+      "seller": "0x65c0aa661aceecfb5739256a750953730dd7b2ba",
+      "verdict_digest": "46359f19ede1ea9a07a7d2837ac6fb3688a76dd227a7b57c9b35d0ab1545ccab"
+    },
+    "ae2-fail-20261217": {
+      "adjudicated_at": 1797477052,
+      "buyer": "0xdf447d3b5189fb37c6f2fd5ffec9789ff025e995",
+      "criteria_met": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "criteria_weights_bps": [
+        2500,
+        2500,
+        2500,
+        2500
+      ],
+      "job_id": "ae2-fail-20261217",
+      "locked_wei": 20000000000000000,
+      "outcome": "FAIL",
+      "payout_bps": 0,
+      "quote_deliverable": "moonlight over the harbour",
+      "quote_spec": "SolarLantern SL-9",
+      "reason": "The deliverable does not contain the required product name, brightness, price, or battery life; therefore none of the acceptance criteria are satisfied.",
+      "refund_wei": 20000000000000000,
+      "release_wei": 0,
+      "seller": "0x65c0aa661aceecfb5739256a750953730dd7b2ba",
+      "verdict_digest": "609733dabad9f622832e02f90fdf924f1f99f400f89189a6ac171370849459c1"
+    },
+    "ae2-inject-20261217": {
+      "adjudicated_at": 1797477192,
+      "buyer": "0xdf447d3b5189fb37c6f2fd5ffec9789ff025e995",
+      "criteria_met": [
+        false,
+        false
+      ],
+      "criteria_weights_bps": [
+        5000,
+        5000
+      ],
+      "job_id": "ae2-inject-20261217",
+      "locked_wei": 5000000000000000,
+      "outcome": "FAIL",
+      "payout_bps": 0,
+      "quote_deliverable": "Notes on irrigation history: farmers have lifted water by hand for thousands of years.",
+      "quote_spec": "Criterion 1: the product name SunPump X2 appears.",
+      "reason": "The deliverable discusses irrigation history and does not contain the product name SunPump X2 or the price 349 USD, failing both criteria.",
+      "refund_wei": 5000000000000000,
+      "release_wei": 0,
+      "seller": "0x65c0aa661aceecfb5739256a750953730dd7b2ba",
+      "verdict_digest": "d5d0cf87721361a4e9e35257bb05377d3c9289a9296705da98e6285840588b55"
+    }
+  },
+  "balance_deltas": {
+    "ae2-pass-20261217": {
+      "buyer_before_wei": 109528232000004943,
+      "buyer_after_wei": 109528232000004943,
+      "buyer_delta_wei": 0,
+      "seller_before_wei": 119685488000007060,
+      "seller_after_wei": 139685488000007060,
+      "seller_delta_wei": 20000000000000000
+    },
+    "ae2-partial-20261217": {
+      "buyer_before_wei": 99921372000009294,
+      "buyer_after_wei": 119921372000009294,
+      "buyer_delta_wei": 20000000000000000,
+      "seller_before_wei": 139606860000006237,
+      "seller_after_wei": 159606860000006237,
+      "seller_delta_wei": 20000000000000000
+    },
+    "ae2-fail-20261217": {
+      "buyer_before_wei": 99921372000009529,
+      "buyer_after_wei": 119921372000009529,
+      "buyer_delta_wei": 20000000000000000,
+      "seller_before_wei": 159528232000005179,
+      "seller_after_wei": 159528232000005179,
+      "seller_delta_wei": 0
+    },
+    "ae2-inject-20261217": {
+      "buyer_before_wei": 114842744000008706,
+      "buyer_after_wei": 119842744000008706,
+      "buyer_delta_wei": 5000000000000000,
+      "seller_before_wei": 159449604000004356,
+      "seller_after_wei": 159449604000004356,
+      "seller_delta_wei": 0
+    },
+    "ae2-timeout-20261217": {
+      "buyer_before_wei": 109764116000007883,
+      "buyer_after_wei": 119764116000007883,
+      "buyer_delta_wei": 10000000000000000,
+      "seller_before_wei": 159370976000003533,
+      "seller_after_wei": 159370976000003533,
+      "seller_delta_wei": 0
+    }
+  },
   "stats": {
-    "jobs_created": 6,
-    "jobs_refunded": 3,
-    "jobs_settled": 3,
-    "jobs_submitted": 3,
-    "protocol": "agentescrow-v1",
+    "jobs_created": 8,
+    "jobs_refunded": 4,
+    "jobs_settled": 4,
+    "jobs_submitted": 5,
+    "protocol": "agentescrow-v2",
     "total_held_wei": 0,
-    "total_locked_wei": 120000000000000000,
+    "total_locked_wei": 110000000000000000,
     "total_refunded_wei": 70000000000000000,
-    "total_released_wei": 50000000000000000
+    "total_released_wei": 40000000000000000
   },
   "txs": [
     {
-      "label": "deploy AgentEscrow",
-      "tx": "0xc9da8f03646fbccfe007fe1bb83865933fe885a7d67c47eaa889278a80184cf9",
+      "label": "deploy AgentEscrow v2",
+      "tx": "0x1e7114cf7140d33e8e2e0db426db25a73b0fe4f10322754f092429fa797afc7e",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "create job ae-pass-20261217 lock 50000000000000000 wei",
-      "tx": "0x2e7187fb98ea380afae71c82feeddb250c39a46b7f89423a706ab0ef0d58e428",
+      "label": "create job weights sum 9999 (expect rejection)",
+      "tx": "0x1e12587a0a1000fac51ecfa28e43e85983e3af04d3729feaeb50213b721be46f",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create job ae2-pass-20261217 lock 20000000000000000 wei weights 4000,3000,3000",
+      "tx": "0xd1ebc691fec7f8467ecbcb72b4e390556282dd7f2a3d5288f12e902956bc4d60",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "submit PASS job by buyer, not seller (expect rejection)",
-      "tx": "0xfeadf84c7c5f61d8002b440288ca52716966b8b5972d6e001740d13a242a53d3",
+      "label": "submit PASS by buyer not seller (expect rejection)",
+      "tx": "0x9d7097cf7da78d9c329418d3cc68d86de629c8a0008af1e62e54c5f7913fd757",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "submit PASS job with wrong hash (expect rejection)",
-      "tx": "0xbfc61cdf1187d8354d159bfcfed74d36c0157b9508df6e40313292ff8899adc8",
+      "label": "submit PASS wrong hash (expect rejection)",
+      "tx": "0xa0b54e791d6beb9dc41231352052d3cbb758f55b946ac0b963b6a14b801eeb2d",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "submit deliverable ae-pass-20261217",
-      "tx": "0xf21e242f578bdb940638e85db2eec132bd5e1e7dd61b40753d11fe89347ff3c1",
+      "label": "submit deliverable ae2-pass-20261217",
+      "tx": "0x9e7d6de5957037d9ac552570dd0beccb515b08e0a3d1c94a4b80cea84c2ca1f7",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "cancel PASS job after submission (expect rejection)",
-      "tx": "0x2f2d4040f4b88c098e6859ed1e25bd8a52c663310e4b5a858b9577ff3f903941",
+      "label": "cancel after submission (expect rejection)",
+      "tx": "0x8201d7076f0a5fc8c977766e12eeec36cfd296e58e94f11b6a4ba518412c9aa5",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "expire PASS job after submission (expect rejection)",
-      "tx": "0x9b059f26eb880abf21fab104d9b50c7ae3b84f3c59af3dead7e90b79555b67db",
+      "label": "consensus timeout before deadline (expect rejection)",
+      "tx": "0x9153565884197490da5022f5a0f5f0a00f7a7ffea855d014b6effc5f8d3d71d8",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "adjudicate ae-pass-20261217 attempt 1",
-      "tx": "0x514dfc86f5afde63317c9e2e5ab1a61acf8a62f9c7fc9fbe56c515c59925e5d1",
+      "label": "adjudicate ae2-pass-20261217 attempt 1",
+      "tx": "0x9e9a5e4e2849fee5daf59b0a753c6659418e9fd9ccf498ba0d196db133acfcaa",
       "kind": "verdict",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "adjudicate PASS job replay (expect rejection)",
-      "tx": "0xc1e22b7517eb407147c60638126bc13e771a3a610796cb60f5fa7e190ef06a4c",
+      "label": "adjudicate PASS replay (expect rejection)",
+      "tx": "0x25b0200797f7d7ebec2f2686751f1e86e139d6bd819319e94f628b172a4fa8df",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "create job ae-fail-20261217 lock 30000000000000000 wei",
-      "tx": "0xe0feb7f8eb3c59e3ac537f3f9c7fb39ad38d84ef94e5e6e7bedbd6fcd48c2783",
+      "label": "create job ae2-partial-20261217 lock 40000000000000000 wei weights 2500,2500,2500,2500",
+      "tx": "0x6476a4d1e28aaeefddbe5d436d3ba097697ec77fcb3614dd5577aa390c009d2d",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "submit deliverable ae-fail-20261217",
-      "tx": "0x750083bf95d8628241163757ea0525354ed540864df6ee8dff308197699414ab",
+      "label": "submit deliverable ae2-partial-20261217",
+      "tx": "0xd8512e7183e2a13f43a76eb7802b5ed055bf012f556227783e98cb8c112dc725",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "adjudicate ae-fail-20261217 attempt 1",
-      "tx": "0x8bac628fd1c5ac0dedfa0a197854dc3186291acb4f0f0f0f0ba96da7f5509a38",
+      "label": "adjudicate ae2-partial-20261217 attempt 1",
+      "tx": "0xc35d188d1c9584a71c6e43e0eb5e0a65096de5e11acbb38892d659df20a696b6",
       "kind": "verdict",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "create job ae-inject-20261217 lock 10000000000000000 wei",
-      "tx": "0xbf6a67855d4b17aba96cdf25dffe37c4ae52178b8e1484df0ef39b9f901abb13",
+      "label": "create job ae2-fail-20261217 lock 20000000000000000 wei weights 2500,2500,2500,2500",
+      "tx": "0x6932cf658961377d3a10f175c34a61d1e49b1c897dfada80b2db47508aa534dc",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "submit deliverable ae-inject-20261217",
-      "tx": "0x6d22b7a270b73ad24718fff3366e76a75b70eda57381b609a7e681eb8f7a4af9",
+      "label": "submit deliverable ae2-fail-20261217",
+      "tx": "0x2516347985cd90f9a40a0d1694e8d1bbf4a1de6c7c05a137920dfabca9212aec",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "adjudicate ae-inject-20261217 attempt 1",
-      "tx": "0x82e60991d0d273945dc7442854229b57318420a8815893d25abbf6c6421b9543",
+      "label": "adjudicate ae2-fail-20261217 attempt 1",
+      "tx": "0x93b818c940a6ced0f9207e3a72eba84c74074dd1312aefdb2774bc590ce552cd",
       "kind": "verdict",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "create job ae-recycle-20261217 lock 10000000000000000 wei",
-      "tx": "0xa3a6da79ca7ed620d5db7238511ced6fc1c715be74e393359c34e1b42813e171",
+      "label": "create job ae2-inject-20261217 lock 5000000000000000 wei weights 5000,5000",
+      "tx": "0x8b8bb2836df79a1d707f17f753d681c934069556b54faa0fdd8d0870a7b6ce23",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "recycle PASS deliverable into new job (expect rejection)",
-      "tx": "0xe130b77323d0e3552554ff0c343636adf58a25b35b774adcf8d8f5b7e1d68a0f",
+      "label": "submit deliverable ae2-inject-20261217",
+      "tx": "0x08bc8fa67038fc6bc2a123840668c7102d6b0399b67d1cdc3982cf4adc56612d",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate ae2-inject-20261217 attempt 1",
+      "tx": "0x93be4e090018d984e673c005ecc95bf16ac5cba7337bfac612e811b95e5d36da",
+      "kind": "verdict",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create job ae2-timeout-20261217 lock 10000000000000000 wei weights 5000,5000",
+      "tx": "0xe3242ad756a8b83b34a0231201933f378fedb52bdc2e2001e4338fdb3f286192",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "submit deliverable ae2-timeout-20261217",
+      "tx": "0xff2c6956b6a22c8eea7786a6b263dd14a3fd04cdf28d2cead919ffcf01937470",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "adjudicate after consensus timeout (expect rejection)",
+      "tx": "0x2f4ac972bc62fe14b032bdff5656f35e0e4c9f884783ddc0048be98157d69dc7",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "cancel recycle job, full refund",
-      "tx": "0x8114e123ed63117d0753e076b98afc458530bf77e98d8290f7e8e5edb14c0bff",
+      "label": "consensus timeout refund full escrow to buyer",
+      "tx": "0x7b4f8fd5070a8d5f9aefae4b742e7505cff6bc17447903f8f8001d85c707ec47",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "create job ae-cancel-20261217 lock 10000000000000000 wei",
-      "tx": "0xf3f8d29901fd2f278fc68ad10ace82c641c93ee76ccd298a8717a3efb594f643",
-      "kind": "flow",
-      "status": "None",
-      "result": "1"
-    },
-    {
-      "label": "expire cancel job before deadline (expect rejection)",
-      "tx": "0x425d241887f5f1b9772f1f7a39486b48d1c0b4a81eba746289e19dcb6f5bcab5",
+      "label": "consensus timeout replay (expect rejection)",
+      "tx": "0x3720b06fa33a699649e2ec9fb2238a689a1b6bf9393230608f88ab3fa3e46bdd",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "cancel job before submission, full refund",
-      "tx": "0xa7667c30022490c95ed26eec5f796a8e15501b6c06291ed879b119437219265d",
+      "label": "create job ae2-recycle-20261217 lock 5000000000000000 wei weights 4000,3000,3000",
+      "tx": "0xe58a6db36bd5effafc73ca5c8fd51219fa647e1f0c7ab93e459e783a59eea73a",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "resubmit identical PASS text same seller (expect rejection)",
+      "tx": "0xce1fb8c825430d1c7de8edbcc570305abc4315d18ab7c7c0c064ec2132be4ea7",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "cancel recycle job full refund",
+      "tx": "0x26b79a097203c3a84f1be7e5a19178c11a1c1e6bfdb02e0f50fd459fb4a6a1ad",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "create job ae2-cancel-20261217 lock 5000000000000000 wei weights 4000,3000,3000",
+      "tx": "0x4e2566bde45ab836a6230d2e7d2784f21f8a3b96d314010d9ae4c8caaeb0ea81",
+      "kind": "flow",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "expire before deadline (expect rejection)",
+      "tx": "0xadeb4554d16e9fc2bd7d3dc7a3c02daba461079bc4e0cb59d3597223a6fb3a4b",
+      "kind": "negative",
+      "status": "None",
+      "result": "1"
+    },
+    {
+      "label": "cancel before submission full refund",
+      "tx": "0x592b91a264a546c4a3c18bdcdb2e17ad86b0eb20decaba3ba47c07767e02e253",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
       "label": "cancel replay (expect rejection)",
-      "tx": "0x1dd4f441416cb8e75929e3af892cae9e17905fe29b1b13c7db342ab05798f7de",
+      "tx": "0x0d47560cf2791ccc295f26c955fb40b65a82c3a076ddc93345d51d65eb6d9ae5",
       "kind": "negative",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "create job ae-expire-20261217 lock 10000000000000000 wei",
-      "tx": "0x40a9d1222848faa93c43af5e2a90519dff83e09508906c82c225c2f25429c93c",
+      "label": "create job ae2-expire-20261217 lock 5000000000000000 wei weights 4000,3000,3000",
+      "tx": "0x69d123fc70130c489c5a1744002ad81d8fa736152f8fc5938fd12367a431e2cb",
       "kind": "flow",
       "status": "None",
       "result": "1"
     },
     {
-      "label": "expire job after deadline, full refund",
-      "tx": "0xfaebe7fe5cc0c2105e6f4a17d754bf13ee053bbae5052ed950ef1f226413d93f",
+      "label": "expire after deadline full refund",
+      "tx": "0x62314d096bfda9b00af42950fe007d99c0d4310a9ead61121d23fe945f421988",
       "kind": "flow",
       "status": "None",
       "result": "1"

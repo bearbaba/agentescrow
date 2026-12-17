@@ -15,11 +15,11 @@ txs = [[t["label"], t["tx"], t["kind"], RESULTS.get(t["kind"], "FINALIZED")]
        for t in ev["txs"]]
 
 steps = [
-    ["Lock & seal", "The buyer agent locks GEN and seals the job spec and acceptance criteria verbatim on-chain, pinned by a snapshot hash. The seller and delivery deadline are fixed at funding time."],
-    ["Deliver", "The named seller submits the deliverable URL, its text and its SHA-256. The contract recomputes the hash and fingerprints seller + hash in a global registry — the same work product can never be resubmitted or recycled."],
-    ["Grade", "Anyone triggers adjudication. Validator LLMs grade the deliverable against the sealed spec and must agree exactly on PASS / PARTIAL / FAIL and payout_bps, quoting the spec and the deliverable verbatim."],
-    ["Settle", "In the same transaction, locked × payout_bps ÷ 10000 is released to the seller and the exact remainder refunded to the buyer. Conservation is asserted; rounding dust goes to the buyer."],
-    ["No-delivery paths", "Before submission the buyer may cancel, and after the deadline anyone may expire the job — both refund in full. After submission neither is possible, and adjudication is permissionless so nobody can stall."],
+    ["Lock & seal", "The buyer agent locks GEN and seals the job spec, numbered acceptance criteria, per-criterion weights (summing to 10000 bps) and the adjudication window verbatim on-chain, pinned by a snapshot hash."],
+    ["Deliver", "The named seller submits the deliverable URL, its text and its SHA-256. The contract recomputes the hash and fingerprints seller + hash: the same seller cannot submit identical text twice on this contract (exact-text anti-replay only)."],
+    ["Grade", "Anyone triggers adjudication inside the sealed window. Validator LLMs mark each criterion met or not and must agree exactly on the whole vector, quoting the spec and the deliverable verbatim."],
+    ["Settle by sealed weights", "payout_bps is computed by the contract as the sum of weights of criteria met — never chosen by an LLM — and settled in the same transaction: release to the seller, exact remainder to the buyer, conservation asserted."],
+    ["Consensus timeout", "If consensus never settles inside the adjudication window, anyone triggers a full buyer refund and adjudication closes. Before submission the buyer may cancel, and after the delivery deadline anyone may expire — escrow cannot stay locked forever."],
 ]
 
 out = f"""export const CONTRACT = {json.dumps(ev["contract"])};

@@ -95,7 +95,7 @@ async function sha256Hex(text) {
 }
 
 $("#form-create").onsubmit = (e) => { e.preventDefault(); const f = fd(e.target);
-  sign("create_job", "create_job", [f.job_id.trim(), f.seller.trim(), f.spec.trim(), f.criteria.trim(), BigInt(f.window)], toWei(f.amount)); };
+  sign("create_job", "create_job", [f.job_id.trim(), f.seller.trim(), f.spec.trim(), f.criteria.trim(), f.weights.trim(), BigInt(f.window), BigInt(f.adj_window)], toWei(f.amount)); };
 $("#form-submit").onsubmit = async (e) => { e.preventDefault(); const f = fd(e.target);
   const text = f.text.trim();
   sign("submit_deliverable", "submit_deliverable", [f.job_id.trim(), f.url.trim(), text, await sha256Hex(text)]); };
@@ -104,6 +104,7 @@ $("#form-adjudicate").onsubmit = (e) => { e.preventDefault(); const f = fd(e.tar
 $("#form-close").onsubmit = (e) => { e.preventDefault(); const f = fd(e.target);
   const which = e.submitter?.value || "cancel";
   if (which === "cancel") sign("cancel_job", "cancel_job", [f.job_id.trim()]);
+  else if (which === "timeout") sign("refund_after_consensus_timeout", "refund_after_consensus_timeout", [f.job_id.trim()]);
   else sign("expire_job", "expire_job", [f.job_id.trim()]); };
 
 // ---------- calculator ----------
@@ -122,7 +123,7 @@ calc();
 // ---------- live reads ----------
 function pillFor(job) {
   if (job.status === "SETTLED") return `<span class="pill ${job.outcome.toLowerCase()}">${esc(job.outcome)} · ${esc(job.payout_bps)} bps</span>`;
-  return `<span class="pill ${job.status.toLowerCase()}">${esc(job.status)}</span>`;
+  return `<span class="pill ${job.status.toLowerCase().replaceAll("_", "-")}">${esc(job.status)}</span>`;
 }
 function splitBar(job) {
   const locked = Number(BigInt(job.locked_wei)) || 1;
@@ -136,6 +137,8 @@ function jobCard(job) {
       <dt>Released / refunded / held</dt><dd>${gen(job.released)} / ${gen(job.refunded)} / ${gen(job.held)}</dd>
       <dt>Buyer</dt><dd>${esc(job.buyer)}</dd>
       <dt>Seller</dt><dd>${esc(job.seller)}</dd>
+      <dt>Criterion weights (bps)</dt><dd>${esc((job.criteria_weights_bps || []).join(" + "))}${job.criteria_met ? ` · met: ${esc(job.criteria_met.map((m) => m ? "yes" : "no").join(" / "))}` : ""}</dd>
+      ${job.adjudication_deadline_at ? `<dt>Adjudication deadline</dt><dd>${esc(new Date(Number(job.adjudication_deadline_at) * 1000).toISOString())}</dd>` : ""}
       <dt>Conserved</dt><dd>${job.conserved ? "yes — held + released + refunded = locked" : "check on-chain record"}</dd>
       <dt>Snapshot hash</dt><dd>${esc(job.snapshot_sha256)}</dd>
       ${job.fingerprint ? `<dt>Deliverable fingerprint</dt><dd>${esc(job.fingerprint)}</dd>` : ""}
@@ -152,12 +155,14 @@ function verdictCard(v, job) {
   if (!v) return `<article class="card job-card"><h3>${esc(job.job_id)} ${pillFor(job)}</h3>
     <p>No consensus verdict — this job ${job.status === "CANCELLED" ? "was cancelled before delivery and refunded in full"
       : job.status === "EXPIRED" ? "expired with no submission and refunded in full"
+      : job.status === "TIMEOUT_REFUNDED" ? "was submitted but consensus did not settle inside the sealed adjudication window, so the consensus-timeout refund returned the full escrow to the buyer"
       : "has not been adjudicated"}.</p></article>`;
   return `<article class="card job-card"><h3>${esc(v.job_id)} <span class="pill ${v.outcome.toLowerCase()}">${esc(v.outcome)} · ${esc(v.payout_bps)} bps</span></h3>
     <dl class="kv">
       <dt>Locked</dt><dd>${gen(v.locked_wei)}</dd>
       <dt>Released to seller</dt><dd>${gen(v.release_wei)}</dd>
       <dt>Refunded to buyer</dt><dd>${gen(v.refund_wei)}</dd>
+      <dt>Criteria met / weights</dt><dd>${esc((v.criteria_met || []).map((m, i) => `${m ? "met" : "not met"} (${(v.criteria_weights_bps || [])[i]} bps)`).join(" · "))} → derived ${esc(v.payout_bps)} bps</dd>
       <dt>Verdict digest</dt><dd>${esc(v.verdict_digest)}</dd>
     </dl>
     ${splitBar(job)}
