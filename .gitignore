@@ -5,3 +5,4 @@ web/dist/
 web/.vercel/
 video/node_modules/
 video/raw/
+video/check/

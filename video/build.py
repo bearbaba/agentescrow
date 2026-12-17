@@ -3,7 +3,7 @@ import json
 
 sc = {s["name"]: s["t"] for s in json.load(open("raw/scenes.json"))}
 fr = json.load(open("raw/frames.json"))
-TRIM = 3.0
+TRIM = max(0.0, sc["overview"] - 2.5)
 END = sc["end"]
 lines = []
 for i, f in enumerate(fr):
