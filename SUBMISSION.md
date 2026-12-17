@@ -1,6 +1,10 @@
 # AGENTESCROW — Portal Builder submission (Project)
 
-> **Not yet submitted.** Prepared 2026-12-17; v2 after independent
+> **Not yet submitted — approved to submit.** ChatGPT independent
+> review scored v2 **9.5/10, approved 2026-12-17**. Paste-ready
+> Portal + YouTube fields: `PORTAL-PACK.md`. Remaining steps for the
+> main agent: upload `demo-video.mp4` to YouTube, then submit on the
+> Portal with that URL. Prepared 2026-12-17; v2 after independent
 > review scored v1 9.1 HOLD (no consensus timeout, PARTIAL payout
 > chosen by LLMs, fingerprint claim broader than the mechanism, FAIL
 > refund delta contaminated). All four P0 items are fixed and proven
